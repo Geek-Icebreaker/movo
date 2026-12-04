@@ -61,8 +61,8 @@
       </n-card>
     </div>
 
-    <footer class="invite-brand-footer" aria-label="MOVO Brand">
-      <img class="invite-brand-logo" :src="movoLogo" alt="MOVO" />
+    <footer class="invite-brand-footer" aria-label="UYOR Brand">
+      <img class="invite-brand-logo" :src="movoLogo" alt="UYOR" />
       <span class="brand-text">Powered by MOVO</span>
     </footer>
   </div>

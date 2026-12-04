@@ -274,7 +274,7 @@ class EnterpriseToolService:
                     scope_key=scope.key,
                 )
                 if grant is None:
-                    raise ToolPolicyDenied("one-shot or session MOVO approval is required")
+                    raise ToolPolicyDenied("one-shot or session UYOR approval is required")
         execution_owner = uuid4().hex
         receipt = EnterpriseActionReceipt(
             execution_owner=execution_owner,

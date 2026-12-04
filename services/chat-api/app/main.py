@@ -39,7 +39,7 @@ configure_logging(settings)
 logger = logging.getLogger(__name__)
 
 app = FastAPI(
-    title="MOVO Backend",
+    title="UYOR Backend",
     description="API for Multi-Agent Platform",
     version="0.1.0"
 )
