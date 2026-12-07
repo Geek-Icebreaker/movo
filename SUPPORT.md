@@ -9,7 +9,7 @@ Public issues are not a channel for security vulnerabilities, credentials,
 private documents, customer data or production incident details. Follow
 SECURITY.md for security reports.
 
-The Community Edition is provided without a support SLA. Commercial support,
+This edition is provided without a support SLA. Commercial support,
 multi-tenant SaaS authorization, OEM or white-label platform distribution, and
 alternative branding rights require a separate written agreement with MOVO.
 Contact `support@himovo.com` for these requests.

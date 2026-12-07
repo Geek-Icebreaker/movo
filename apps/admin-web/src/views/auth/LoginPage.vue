@@ -67,7 +67,7 @@ import { useMessage } from 'naive-ui';
 import { login, selectTenantLogin, type TenantCandidate } from '@/api/auth';
 import { useAuthStore } from '@/stores/auth';
 import { t } from '@/composables/i18n';
-import movoLogo from '@/assets/images/movo-logo.png';
+import movoLogo from '@/assets/images/uyor-logo.png';
 
 const router = useRouter();
 const message = useMessage();

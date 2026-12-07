@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="apps/user-web/public/movo-logo.png" alt="MOVO" width="180">
+  <img src="apps/user-web/public/uyor-logo.png" alt="MOVO" width="180">
 </p>
 
-<h1 align="center">MOVO 社区版</h1>
+<h1 align="center">MOVO</h1>
 
 <p align="center">
   基于 DeepSeek Harness（DSH）构建的可私有化部署企业 Agent 平台。
@@ -40,7 +40,7 @@ MOVO 帮助企业将 DSH Agent 从开发验证推进到生产使用。它在 DSH
 
 <br>
 
-本仓库包含可私有化部署的 MOVO 社区版。
+本仓库包含可私有化部署的 MOVO。
 
 ## 5 分钟快速启动
 
@@ -85,7 +85,7 @@ http://localhost:3000/admin/setup
 - **部署的是完整产品。** 通过 Docker Compose 一次启动用户工作台、管理后台、API、文档处理、检索和基础设施。
 - **模型和数据由自己掌控。** 连接自己的模型服务，并将应用数据、企业知识和运行服务保留在自己的部署环境中。
 - **同时服务员工和管理员。** 员工使用完整工作台，管理员统一管理账号、模型、知识、能力、配额和审计记录。
-- **需求增长时无需重建基础。** 从可私有化部署的社区版起步，并在部署需求扩大时继续使用同一套共享源码基础。
+- **需求增长时无需重建基础。** 从可私有化部署的版本起步，并在部署需求扩大时继续使用同一套共享源码基础。
 
 如果你只需要底层 Agent Runtime，DSH 可能已经足够；当你需要把 Runtime 变成可部署、可管理、能服务真实用户的产品时，选择 MOVO。
 
@@ -103,7 +103,7 @@ http://localhost:3000/admin/setup
 
 典型场景包括企业知识问答、制度与项目资料检索、多源研究、竞品分析、报告和 PPT 生成、表格处理、翻译、模板填充，以及受控的业务系统集成。
 
-## 社区版说明
+## 版本说明
 
 通过私有化初始化流程创建的租户会被标记为 `community`：
 
@@ -118,7 +118,7 @@ http://localhost:3000/admin/setup
 
 私有化部署的 Web 工作台支持对话、研究、知识、文件和内容生成。如需使用**浏览器 Agent** 或 **Code Agent**，请下载安装 [MOVO Desktop](https://www.himovo.com/download.html)，并将它连接到你自行部署的 MOVO 服务。
 
-MOVO Desktop 为这些能力提供本地浏览器会话、代码工作区、项目终端和 Git 集成。该桌面客户端是独立分发的专有软件，源码不包含在本仓库中，也不属于社区版源码发布范围。
+MOVO Desktop 为这些能力提供本地浏览器会话、代码工作区、项目终端和 Git 集成。该桌面客户端是独立分发的专有软件，源码不包含在本仓库中，也不属于本仓库源码发布范围。
 
 | 能力 | 私有化 Web 端 | MOVO Desktop |
 | --- | :---: | :---: |

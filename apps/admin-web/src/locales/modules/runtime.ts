@@ -4,7 +4,7 @@ import type { LabelMap } from '../messages';
 export const runtimeMessages: Record<string, LabelMap> = {
   'legacy.conversation': { 'zh-CN': '对话', 'en-US': 'Conversation' },
   'legacy.internal_knowledge_q_a': { 'zh-CN': '内部知识问答', 'en-US': 'Internal Knowledge Q&A' },
-  'legacy.community_edition': { 'zh-CN': '社区版', 'en-US': 'Community Edition' },
+  'legacy.community_edition': { 'zh-CN': '', 'en-US': '' },
   'legacy.qwen': { 'zh-CN': '通义千问', 'en-US': 'Qwen' },
   'legacy.custom_compatible_api': { 'zh-CN': '自定义兼容接口', 'en-US': 'Custom Compatible API' },
   'legacy.enabled_d78cde0': { 'zh-CN': '已开启', 'en-US': 'Enabled' },

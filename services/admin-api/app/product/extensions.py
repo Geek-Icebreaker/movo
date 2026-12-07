@@ -56,5 +56,5 @@ def get_admin_product_extension() -> AdminProductExtension:
     if not isinstance(extension, AdminProductExtension):
         raise RuntimeError(f"Invalid admin product extension returned by {module_name!r}")
     if extension.edition.strip().lower() == "community":
-        raise RuntimeError("Private admin extensions cannot identify as the community edition")
+        raise RuntimeError("Private admin extensions cannot identify as a community build")
     return extension

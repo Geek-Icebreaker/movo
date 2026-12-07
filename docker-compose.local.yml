@@ -1,0 +1,23 @@
+# 本地源码开发专用：给中间件发布宿主机端口。
+# 注意：上游把中间件只挂在 backend（internal: true）网络上，internal 网络会让
+# ports 发布静默失效，所以这里额外挂一个普通网桥 devhost。
+services:
+  mongo:
+    image: registry.cn-beijing.aliyuncs.com/himovo-cn/movo-mongo:6.0.20
+    networks: [backend, devhost]
+    ports:
+      - "127.0.0.1:27017:27017"
+  redis:
+    image: registry.cn-beijing.aliyuncs.com/himovo-cn/movo-redis:7.4.2-alpine
+    networks: [backend, devhost]
+    ports:
+      - "127.0.0.1:6379:6379"
+  weaviate:
+    image: registry.cn-beijing.aliyuncs.com/himovo-cn/movo-weaviate:1.25.7
+    networks: [backend, devhost]
+    ports:
+      - "127.0.0.1:8080:8080"
+
+networks:
+  devhost:
+    driver: bridge

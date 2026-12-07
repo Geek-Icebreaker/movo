@@ -1,4 +1,4 @@
-# Container isolation (community edition)
+# Container isolation
 
 MOVO can run governed scripts in one-shot containers and DSH plugins in separate per-profile Runtime containers. The feature is optional during rollout; the existing execution path remains in use until it is enabled. Docker Engine 26 or newer is required for per-job volume subpaths.
 

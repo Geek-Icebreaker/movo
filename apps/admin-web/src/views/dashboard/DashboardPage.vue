@@ -65,7 +65,7 @@
                 <strong>{{ overview?.billing.orgName || t('legacy.org_space') }}</strong>
               </div>
               <component :is="ProductDashboardEditionBadge" v-if="ProductDashboardEditionBadge" />
-              <n-tag v-else size="small" :bordered="false" :type="editionTagType">{{ productEditionLabel }}</n-tag>
+              <n-tag v-else-if="productEditionLabel" size="small" :bordered="false" :type="editionTagType">{{ productEditionLabel }}</n-tag>
             </div>
             <div class="deployment-status">
               <strong>{{ healthLabel }}</strong>

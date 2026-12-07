@@ -77,7 +77,7 @@ const emit = defineEmits<{
   >
     <div class="desktop-window-chrome__sidebar">
       <span class="desktop-window-chrome__brand">
-        <img src="/movo-logo.png" :alt="windowsTitleBar && (navigationWidth || 260) <= 64 ? 'UYOR' : ''" />
+        <img src="/uyor-logo.png" :alt="windowsTitleBar && (navigationWidth || 260) <= 64 ? 'UYOR' : ''" />
         <span>UYOR</span>
       </span>
       <button
@@ -98,7 +98,7 @@ const emit = defineEmits<{
     <div class="desktop-window-chrome__content">
       <div class="desktop-window-chrome__context">
         <span v-if="!windowsTitleBar && sidebarCollapsed" class="desktop-window-chrome__brand desktop-window-chrome__collapsed-brand" aria-label="UYOR">
-          <img src="/movo-logo.png" alt="" />
+          <img src="/uyor-logo.png" alt="" />
           <span>UYOR</span>
         </span>
         <button

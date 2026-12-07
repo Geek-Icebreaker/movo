@@ -89,7 +89,7 @@ import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { useMessage } from 'naive-ui';
 import axios from 'axios';
-import movoLogo from '@/assets/images/movo-logo.png';
+import movoLogo from '@/assets/images/uyor-logo.png';
 import {
   fetchSetupModelProviders,
   fetchSetupSearchProviders,

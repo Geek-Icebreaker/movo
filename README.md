@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="apps/user-web/public/movo-logo.png" alt="MOVO" width="180">
+  <img src="apps/user-web/public/uyor-logo.png" alt="MOVO" width="180">
 </p>
 
-<h1 align="center">MOVO Community Edition</h1>
+<h1 align="center">MOVO</h1>
 
 <p align="center">
   A self-hosted enterprise Agent platform built on DeepSeek Harness (DSH).
@@ -38,7 +38,7 @@ MOVO brings DSH Agents from development experiments into enterprise production. 
 
 <br>
 
-This repository contains the self-hosted MOVO Community Edition.
+This repository contains the self-hosted MOVO.
 
 ## Start in 5 minutes
 
@@ -83,7 +83,7 @@ Running an Agent demo is very different from operating an Agent platform for a t
 - **Deploy a complete product.** Start the user workspace, admin console, APIs, document processing, retrieval and infrastructure together with Docker Compose.
 - **Keep control of models and data.** Connect your own model providers and keep application data, knowledge and runtime services in your deployment.
 - **Serve users as well as developers.** Give employees a usable workspace while administrators manage accounts, models, knowledge, capabilities, quotas and audit records.
-- **Grow without rebuilding the foundation.** Begin with the self-hosted Community Edition and retain the same shared source foundation as deployment requirements expand.
+- **Grow without rebuilding the foundation.** Begin with the self-hosted build and retain the same shared source foundation as deployment requirements expand.
 
 If you only need a low-level Agent runtime, DSH may be enough. Choose MOVO when you need to turn that runtime into a deployable, manageable product for real users.
 
@@ -101,7 +101,7 @@ If you only need a low-level Agent runtime, DSH may be enough. Choose MOVO when 
 
 Typical use cases include enterprise knowledge Q&A, policy and project-material retrieval, multi-source research, competitive analysis, report and presentation generation, spreadsheet processing, translation, template filling and controlled system integration.
 
-## Community Edition
+## Edition Notes
 
 A tenant created by the self-hosted setup flow is marked as `community`:
 
@@ -116,7 +116,7 @@ The repository includes the Web user workspace, administration console, conversa
 
 The self-hosted Web workspace supports chat, research, knowledge, files and content generation. To use **Browser Agent** or **Code Agent**, install [MOVO Desktop](https://www.himovo.com/en/download.html) and connect it to your self-hosted MOVO service.
 
-MOVO Desktop provides the local browser session, code workspace, project terminal and Git integration required by these capabilities. It is distributed separately as proprietary software; its source code is not included in this repository and is not part of the Community Edition source release.
+MOVO Desktop provides the local browser session, code workspace, project terminal and Git integration required by these capabilities. It is distributed separately as proprietary software; its source code is not included in this repository and is not part of this repository's source release.
 
 | Capability | Self-hosted Web | MOVO Desktop |
 | --- | :---: | :---: |

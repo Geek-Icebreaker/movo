@@ -90,7 +90,7 @@ def get_product_extension() -> ProductExtension:
     if not isinstance(extension, ProductExtension):
         raise RuntimeError(f"Invalid product extension returned by {module_name!r}")
     if extension.edition.strip().lower() == "community":
-        raise RuntimeError("Private product extensions cannot identify as the community edition")
+        raise RuntimeError("Private product extensions cannot identify as a community build")
     return extension
 
 
