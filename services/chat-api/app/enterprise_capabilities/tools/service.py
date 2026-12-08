@@ -274,7 +274,7 @@ class EnterpriseToolService:
                     scope_key=scope.key,
                 )
                 if grant is None:
-                    raise ToolPolicyDenied("one-shot or session UYOR approval is required")
+                    raise ToolPolicyDenied("one-shot or session ZKJY approval is required")
         execution_owner = uuid4().hex
         receipt = EnterpriseActionReceipt(
             execution_owner=execution_owner,
@@ -426,6 +426,10 @@ class EnterpriseToolService:
                     mcp_tool_name=tool.mcp_tool_name,
                     arguments=request.arguments,
                     actor_user_id=claims.user_id,
+                    # >>> CUSTOM:agent-platform-identity >>>
+                    # 透传 action_id，供下游业务系统按动作对账
+                    action_id=request.actionId,
+                    # <<< CUSTOM:agent-platform-identity <<<
                     language=str(dict(active_turn.get("turn_metadata") or {}).get("language") or dict(active_turn.get("turn_context") or {}).get("language") or "zh"),
                 )
             result = await execute_with_timeout(

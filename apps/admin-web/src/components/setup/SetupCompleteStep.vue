@@ -40,7 +40,7 @@ const items = computed(() => [
 
 function downloadConnectionFile() {
   const lines = [
-    'UYOR SELF-HOSTED CONNECTION',
+    'ZKJY SELF-HOSTED CONNECTION',
     '===========================',
     `Organization: ${props.orgName}`,
     `Tenant ID: ${props.mainId}`,

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="apps/user-web/public/uyor-logo.png" alt="MOVO" width="180">
+  <img src="apps/user-web/public/zkjy-logo.png" alt="MOVO" width="180">
 </p>
 
 <h1 align="center">MOVO</h1>

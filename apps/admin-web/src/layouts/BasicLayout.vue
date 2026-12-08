@@ -11,8 +11,8 @@
       style="backdrop-filter: blur(16px);"
     >
       <div class="brand-block" :class="{ compact: collapsed }">
-        <img class="brand-logo" :src="movoLogo" alt="UYOR" />
-        <span v-if="!collapsed" class="brand-name">UYOR</span>
+        <img class="brand-logo" :src="brandLogo" alt="ZKJY" />
+        <span v-if="!collapsed" class="brand-name">ZKJY</span>
       </div>
       <n-menu
         :collapsed="collapsed"
@@ -144,7 +144,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { appRoutes } from '@/router/routes';
 import { useMenuOptions } from '@/composables/useMenuOptions';
 import { useAuthStore } from '@/stores/auth';
-import movoLogo from '@/assets/images/uyor-logo.png';
+import brandLogo from '@/assets/images/zkjy-mark.png';
 import { resolveAdminAssetUrlWithVersion } from '@/composables/adminAsset';
 import { isLocale, useLocale, t, translateSourceText } from '@/composables/i18n';
 import { adminLanguageChangedMessages, adminLanguageNames } from '@/locales/adminRegionOptions';
@@ -177,7 +177,7 @@ const currentRouteTitle = computed(() => {
   if (typeof metaTitle === 'string' && metaTitle) {
     return translateSourceText(metaTitle);
   }
-  return routeTitleMap.get(route.path) ? translateSourceText(routeTitleMap.get(route.path)!) : 'UYOR Admin';
+  return routeTitleMap.get(route.path) ? translateSourceText(routeTitleMap.get(route.path)!) : 'ZKJY Admin';
 });
 const isToolEditPage = computed(() => route.path === '/tools/new' || route.name === 'ToolEdit');
 const isSkillConfigPage = computed(() => route.name === 'SkillConfig');

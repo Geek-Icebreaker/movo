@@ -15,7 +15,7 @@ def reject_internal_artifact_target(target_url: str) -> None:
     path = str(urlparse(value).path or "")
     if any(path.startswith(prefix) for prefix in _INTERNAL_FILE_PREFIXES):
         raise ValueError(
-            "UYOR internal artifacts cannot be opened with browser_task; "
+            "ZKJY internal artifacts cannot be opened with browser_task; "
             "pass their object_path to the matching document or image tool"
         )
 

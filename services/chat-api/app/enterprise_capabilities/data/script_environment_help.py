@@ -1,8 +1,8 @@
 """Server task-container capabilities exposed to the agent."""
 
 SCRIPT_WORKSPACE_SYSTEM_INSTRUCTION = (
-    "UYOR script workspace policy: The server sandbox root filesystem is read-only. "
-    "For run_script, use the writable directories supplied by UYOR at runtime. "
+    "ZKJY script workspace policy: The server sandbox root filesystem is read-only. "
+    "For run_script, use the writable directories supplied by ZKJY at runtime. "
     "Build intermediate files under work_dir and put deliverable files under the current "
     "call's output_dir. In a custom run(inputs, context), use context['work_dir'] and "
     "context['output_dir']. Use these values to build absolute paths and pass them to Skill "

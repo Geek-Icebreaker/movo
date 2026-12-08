@@ -13,9 +13,9 @@ from app.repositories.job_repository import ensure_job_indexes
 
 def create_app() -> FastAPI:
     app = FastAPI(
-        title="UYOR Document Processing Service",
+        title="ZKJY Document Processing Service",
         version="0.1.0",
-        description="Async document preview conversion, parsing, chunking and indexing service for UYOR.",
+        description="Async document preview conversion, parsing, chunking and indexing service for ZKJY.",
     )
     app.add_middleware(RequestBodyLimitMiddleware)
     app.include_router(api_router, prefix="/api")

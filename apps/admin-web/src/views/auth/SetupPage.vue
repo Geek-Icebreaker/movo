@@ -3,10 +3,10 @@
     <div class="setup-panel">
       <header class="setup-copy">
         <div class="brand-mark">
-          <img :src="movoLogo" alt="UYOR" />
+          <img :src="brandLogo" alt="ZKJY" />
         </div>
         <div>
-          <div class="eyebrow">UYOR INITIAL SETUP</div>
+          <div class="eyebrow">ZKJY INITIAL SETUP</div>
           <h1>{{ setupCompleted ? t('legacy.system_ready') : t('legacy.set_up_enterprise_service') }}</h1>
           <p>{{ heroDescription }}</p>
         </div>
@@ -89,7 +89,7 @@ import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import { useMessage } from 'naive-ui';
 import axios from 'axios';
-import movoLogo from '@/assets/images/uyor-logo.png';
+import brandLogo from '@/assets/images/zkjy-mark.png';
 import {
   fetchSetupModelProviders,
   fetchSetupSearchProviders,
@@ -179,7 +179,7 @@ const searchForm = reactive<SetupSearchForm>({
   endpoint: 'https://api.deepseek.com/v1/tools/search',
   baseUrl: '',
   model: '',
-  query: 'UYOR enterprise AI',
+  query: 'ZKJY enterprise AI',
 });
 
 function updateSearchForm(value: SetupSearchForm) {

@@ -54,7 +54,8 @@ dev (二开集成)  ●──●──●──────●──●   所有
 | 上游文件 | 改了什么 | 标记 | 风险 |
 | --- | --- | --- | --- |
 | `services/chat-api/app/main.py` | 挂载 custom 路由 | `CUSTOM:custom-api` | 低 |
-| | | | |
+| `services/chat-api/app/services/external_tools.py` | HTTP 工具按当前用户注入身份 JWT（最后合并）+ `action_id` 透传 | `CUSTOM:agent-platform-identity` | 中高 |
+| `services/chat-api/app/enterprise_capabilities/tools/service.py` | 向 `execute_runtime` 传 `action_id` | `CUSTOM:agent-platform-identity` | 低 |
 
 ## 版本标识
 

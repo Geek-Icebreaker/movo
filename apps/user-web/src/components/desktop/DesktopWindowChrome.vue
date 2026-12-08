@@ -77,8 +77,8 @@ const emit = defineEmits<{
   >
     <div class="desktop-window-chrome__sidebar">
       <span class="desktop-window-chrome__brand">
-        <img src="/uyor-logo.png" :alt="windowsTitleBar && (navigationWidth || 260) <= 64 ? 'UYOR' : ''" />
-        <span>UYOR</span>
+        <img src="/zkjy-mark.png" :alt="windowsTitleBar && (navigationWidth || 260) <= 64 ? 'ZKJY' : ''" />
+        <span>ZKJY</span>
       </span>
       <button
         v-if="!windowsTitleBar && secondaryNavigationAvailable && !sidebarCollapsed"
@@ -97,9 +97,9 @@ const emit = defineEmits<{
     </div>
     <div class="desktop-window-chrome__content">
       <div class="desktop-window-chrome__context">
-        <span v-if="!windowsTitleBar && sidebarCollapsed" class="desktop-window-chrome__brand desktop-window-chrome__collapsed-brand" aria-label="UYOR">
-          <img src="/uyor-logo.png" alt="" />
-          <span>UYOR</span>
+        <span v-if="!windowsTitleBar && sidebarCollapsed" class="desktop-window-chrome__brand desktop-window-chrome__collapsed-brand" aria-label="ZKJY">
+          <img src="/zkjy-mark.png" alt="" />
+          <span>ZKJY</span>
         </span>
         <button
           v-if="!windowsTitleBar && secondaryNavigationAvailable && sidebarCollapsed"
@@ -302,8 +302,8 @@ const emit = defineEmits<{
 
 .desktop-window-chrome__brand img {
   display: block;
-  width: 25px;
-  height: 21px;
+  width: 24px;
+  height: 24px;
   object-fit: contain;
 }
 

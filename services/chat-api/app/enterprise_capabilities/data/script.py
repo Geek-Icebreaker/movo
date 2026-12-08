@@ -31,7 +31,7 @@ async def run_script(arguments: dict[str, Any], context: CapabilityExecutionCont
     files = governed_script_files(arguments, context)
     reserved = {"user_id", "files", "input_artifacts", "graph_artifacts", "personal_conversation_key", "_execution_permit"}
     if reserved.intersection(input_data):
-        raise ValueError("script data uses a reserved UYOR context key")
+        raise ValueError("script data uses a reserved ZKJY context key")
     # The active turn is the authority for the user's text. DSH supplies code
     # and optional data, but those arguments must not replace the actual
     # message or a Skill invocation prefix with model-reconstructed text.

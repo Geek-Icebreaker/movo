@@ -61,8 +61,8 @@
       </n-card>
     </div>
 
-    <footer class="invite-brand-footer" aria-label="UYOR Brand">
-      <img class="invite-brand-logo" :src="movoLogo" alt="UYOR" />
+    <footer class="invite-brand-footer" aria-label="ZKJY Brand">
+      <img class="invite-brand-logo" :src="brandLogo" alt="ZKJY" />
       <span class="brand-text">Powered by MOVO</span>
     </footer>
   </div>
@@ -74,7 +74,7 @@ import { useRoute } from 'vue-router';
 import axios from 'axios';
 import { acceptInviteLink, fetchInviteLinkDetail, type InviteLinkDetail } from '@/api/directory';
 import { t } from '@/composables/i18n';
-import movoLogo from '@/assets/images/uyor-logo.png';
+import brandLogo from '@/assets/images/zkjy-mark.png';
 
 const route = useRoute();
 const state = ref<'loading' | 'ready' | 'success' | 'error'>('loading');

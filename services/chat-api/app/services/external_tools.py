@@ -456,6 +456,9 @@ class ExternalToolService:
         mcp_tool_name: str = "",
         arguments: Dict[str, Any] | None = None,
         actor_user_id: str = "",
+        # >>> CUSTOM:agent-platform-identity >>>
+        action_id: str = "",
+        # <<< CUSTOM:agent-platform-identity <<<
         language: str = "zh",
     ) -> Dict[str, Any]:
         """Execute an enabled enterprise tool from the runtime path.
@@ -515,7 +518,25 @@ class ExternalToolService:
             )
             return outcome
         resolved_input = self._build_http_runtime_input(tool, args)
-        result = await self._test_http(tool, resolved_input)
+        # >>> CUSTOM:agent-platform-identity >>>
+        # 注入当前操作人身份：user_id 来自服务端可信上下文（claims.user_id），
+        # 不经过 LLM，也无法被工具参数覆盖。
+        # 未开启该能力的工具保持原调用路径，避免影响存量工具与被覆写的 _resolve_http_request。
+        identity_context = None
+        _actor_user_id = str(actor_user_id or "").strip()
+        # 只有显式声明了 identityInjection 的工具才走这条路径：
+        # 既能保持存量工具行为完全不变，也避免为此引入任何额外依赖加载。
+        if _actor_user_id and _safe_dict(_safe_dict(tool.get("config")).get("identityInjection")):
+            from app.services.tool_identity_injection import is_identity_injection_enabled
+
+            if is_identity_injection_enabled(tool):
+                identity_context = {
+                    "user_id": _actor_user_id,
+                    "action_id": str(action_id or "").strip(),
+                    "tenant_id": resolve_main_id(main_id),
+                }
+        result = await self._test_http(tool, resolved_input, identity_context=identity_context)
+        # <<< CUSTOM:agent-platform-identity <<<
         result["durationMs"] = int((time.monotonic() - started) * 1000)
         logger.info(
             "external_tool_runtime_execute_result main_id=%s tool_id=%s provider_type=http success=%s message=%s duration_ms=%s",
@@ -584,8 +605,18 @@ class ExternalToolService:
             },
         )
 
-    async def _test_http(self, tool: Dict[str, Any], test_input: Dict[str, Any]) -> Dict[str, Any]:
-        resolved = self._resolve_http_request(tool, test_input)
+    async def _test_http(
+        self,
+        tool: Dict[str, Any],
+        test_input: Dict[str, Any],
+        identity_context: Optional[Dict[str, str]] = None,
+    ) -> Dict[str, Any]:
+        # >>> CUSTOM:agent-platform-identity >>>
+        if identity_context:
+            resolved = self._resolve_http_request(tool, test_input, identity_context=identity_context)
+        else:
+            resolved = self._resolve_http_request(tool, test_input)
+        # <<< CUSTOM:agent-platform-identity <<<
         if resolved["executionMode"] == "plugin_gateway":
             result = await self._test_http_via_plugin_gateway(tool, resolved)
         else:
@@ -727,7 +758,12 @@ class ExternalToolService:
                 return text
         return ""
 
-    def _resolve_http_request(self, tool: Dict[str, Any], test_input: Dict[str, Any]) -> Dict[str, Any]:
+    def _resolve_http_request(
+        self,
+        tool: Dict[str, Any],
+        test_input: Dict[str, Any],
+        identity_context: Optional[Dict[str, str]] = None,
+    ) -> Dict[str, Any]:
         config = _safe_dict(tool.get("config"))
         url = str(config.get("url") or "").strip()
         if not url:
@@ -780,6 +816,22 @@ class ExternalToolService:
         if unresolved:
             raise ValueError(f"缺少 Path 参数：{', '.join(unresolved)}")
         body = normalized.get("body")
+        # >>> CUSTOM:agent-platform-identity >>>
+        # 必须最后合并：config.headers、LLM 的 Header 参数、authType 都可能已经写过同名头，
+        # 身份头放在它们之后，保证工具配置无法冒充操作人。
+        if identity_context:
+            from app.services.tool_identity_injection import build_identity_headers
+
+            headers.update(
+                build_identity_headers(
+                    tool,
+                    url=url,
+                    user_id=identity_context.get("user_id", ""),
+                    action_id=identity_context.get("action_id", ""),
+                    tenant_id=identity_context.get("tenant_id", ""),
+                )
+            )
+        # <<< CUSTOM:agent-platform-identity <<<
         logger.info(
             "external_tool_http_resolved name=%s execution_mode=%s method=%s original_url=%s resolved_url=%s path_params=%s query=%s",
             tool.get("name"),

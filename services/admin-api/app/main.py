@@ -32,9 +32,9 @@ from app.product.extensions import get_admin_product_extension
 
 def create_app() -> FastAPI:
     app = FastAPI(
-        title="UYOR Admin API",
+        title="ZKJY Admin API",
         version="0.1.0",
-        description="Control plane API for UYOR admin backend",
+        description="Control plane API for ZKJY admin backend",
     )
 
     app.add_middleware(
